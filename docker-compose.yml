@@ -20,9 +20,7 @@ services:
     container_name: markdown-workspace-client
     build:
       context: .
-      dockerfile: apps/client/Dockerfile
-      args:
-        <<: *common-env
+      dockerfile: apps/client/Dockerfile.studio
     restart: unless-stopped
     environment:
       <<: *common-env
