@@ -1,9 +1,9 @@
 FROM nginx:1.30.7-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3 AS bundle
 
 # Deploy the compiled Studio release and its retained PWA versions.
-ADD --checksum=sha256:ab3aca69bb3fb5baf5ef50dcc3c5f26ec7a3ecf5efdfd0d02b7e2ae2f38f5dc0 https://github.com/groupsum/markdown_workspace/releases/download/studio-pwa-v1.4.35/studio-pwa-1.4.35.tar.gz /tmp/studio-pwa.tar.gz
+ADD --checksum=sha256:265cafdb89fe902004db11331cf414a940a85fb23791cbc78ea5b836d947015f https://github.com/groupsum/markdown_workspace/releases/download/studio-pwa-v1.4.36/studio-pwa-1.4.36.tar.gz /tmp/studio-pwa.tar.gz
 RUN mkdir /studio && tar -xzf /tmp/studio-pwa.tar.gz -C /studio \
-    && test -f /studio/client/versions/1.4.35/index.html \
+    && test -f /studio/client/versions/1.4.36/index.html \
     && test -f /studio/client/versions/index.json
 
 FROM nginx:1.30.7-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3

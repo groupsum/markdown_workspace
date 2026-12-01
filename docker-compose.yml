@@ -12,7 +12,7 @@ x-common-env: &common-env
   VITE_NPM_PACKAGE_PATH: ${VITE_NPM_PACKAGE_PATH:-mdwrk/mdwrkspace}
   VITE_NPM_ESM_CDN_URL: ${VITE_NPM_ESM_CDN_URL:-https://esm.sh/@mdwrk/mdwrkspace}
   VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:-}
-  VITE_OIDC_FQDN: ${VITE_OIDC_FQDN:-https://md.bz23.xyz}
+  VITE_OIDC_FQDN: ${VITE_OIDC_FQDN:-https://app.mdwrk.com}
   VITE_OIDC_CALLBACK_PATH: ${VITE_OIDC_CALLBACK_PATH:-/auth/callback}
 
 services:

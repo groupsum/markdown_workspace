@@ -4,6 +4,7 @@ on:
     inputs:
       confirmation: {description: Type DEPLOY markdown-workspace vm104., required: true, type: string}
       repair_certificate_ownership: {description: Adopt a compatible unmanaged certificate before planning., required: false, default: false, type: boolean}
+      client_only: {description: Rebuild and deploy only the Studio PWA client., required: false, default: false, type: boolean}
 permissions: {actions: read, contents: read}
 concurrency: {group: deploy-markdown-workspace-vm104, cancel-in-progress: false}
 env:
@@ -102,7 +103,11 @@ jobs:
       - uses: cobycloud/actions/actions/host-mutation-lock@56c4a13434c7ec49453bf109d7d6955158992b5a
         with: {operation: acquire, lock-name: vm104}
       - uses: cobycloud/actions/actions/docker-compose-stack@56c4a13434c7ec49453bf109d7d6955158992b5a
+        if: ${{ !inputs.client_only }}
         with: {compose-file: docker-compose.yml, project-name: '${{ env.COMPOSE_PROJECT }}', operation: deploy}
+      - name: Deploy the Studio PWA client
+        if: inputs.client_only
+        run: docker compose --project-name "$COMPOSE_PROJECT" --file docker-compose.yml up -d --build client
       - uses: cobycloud/actions/actions/wyrmctl-apply@56c4a13434c7ec49453bf109d7d6955158992b5a
         with:
           artifact: deployment-evidence/wyrmctl-plan.json
