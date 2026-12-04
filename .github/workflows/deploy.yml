@@ -16,7 +16,7 @@ env:
 jobs:
   repair-certificate-ownership:
     if: ${{ inputs.confirmation == 'DEPLOY markdown-workspace vm104' && inputs.repair_certificate_ownership }}
-    runs-on: {group: portwyrm-deployment, labels: [self-hosted, Linux, X64, vm104]}
+    runs-on: {group: portwyrm-deployment, labels: [Linux, X64, vm104]}
     environment: deployment
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -40,7 +40,7 @@ jobs:
   plan:
     needs: repair-certificate-ownership
     if: ${{ always() && inputs.confirmation == 'DEPLOY markdown-workspace vm104' && (needs.repair-certificate-ownership.result == 'success' || needs.repair-certificate-ownership.result == 'skipped') }}
-    runs-on: {group: portwyrm-deployment, labels: [self-hosted, Linux, X64, vm104]}
+    runs-on: {group: portwyrm-deployment, labels: [Linux, X64, vm104]}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - uses: cobycloud/actions/actions/wyrmctl-setup@4733b1d73417b6ce5f43c8993675225ba395aeee
@@ -84,7 +84,7 @@ jobs:
   apply:
     needs: plan
     if: ${{ always() && needs.plan.result == 'success' }}
-    runs-on: {group: portwyrm-deployment, labels: [self-hosted, Linux, X64, vm104]}
+    runs-on: {group: portwyrm-deployment, labels: [Linux, X64, vm104]}
     environment: deployment
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
