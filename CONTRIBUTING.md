@@ -22,3 +22,10 @@ Thanks for contributing to `markdown_workspace`.
 ## Pull request hygiene
 - Include a clear summary of user-visible and governance-impacting changes.
 - Include evidence of commands run.
+
+## Shared contribution workflow
+
+See the [groupsum contribution guide](https://github.com/groupsum/.github/blob/master/CONTRIBUTING.md)
+for finding an issue, preparing a change and reporting checks. Follow the
+project-specific instructions above wherever they differ. The pull request
+discovery question is optional.
